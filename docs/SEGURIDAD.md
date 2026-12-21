@@ -1,4 +1,8 @@
-# Requests · Seguridad y recuperación en Windows
+# Requests · Seguridad y recuperación
+
+En Ubuntu bajo WSL 2, Requests necesita un llavero accesible por Secret Service y libsecret. El lanzador comprueba las bibliotecas y la aplicación rechaza el almacenamiento básico sin protección. Conserva el llavero de Linux y su contraseña junto con el acceso a tu perfil. Para pasar de Windows a Linux usa una copia completa cifrada con contraseña. La base local por sí sola depende del almacenamiento seguro del sistema de origen. Consulta la [guía de WSL](WSL.md).
+
+## Perfiles de Windows
 
 Las instalaciones nuevas utilizan `%APPDATA%\Requests` y la demo utiliza `%APPDATA%\Requests Demo`. Si ya existe `relay.db` en la carpeta correspondiente de Relay, la aplicación sigue usando esa carpeta para conservar la clave de Windows y la base cifrada juntas. Las extensiones `.relay` y `.relaybackup` siguen siendo compatibles. Cierra Relay antes de ejecutar Requests con el mismo perfil.
 
