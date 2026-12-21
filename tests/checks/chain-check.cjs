@@ -105,6 +105,8 @@ desktop(
       await click("Back to editor");
       await click("Runners");
       await click("GET → POST · Inherited auth");
+      // Leave work queued when resuming, even on slower WSLg displays.
+      await p.getByRole("spinbutton", { name: /^Iterations/ }).fill("5");
       await p
         .locator(".runConfig label")
         .filter({ hasText: "Delay (ms)" })

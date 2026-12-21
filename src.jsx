@@ -7789,7 +7789,7 @@ function Preferences() {
           <h4>Local database · {size(usage)}</h4>
           <p>
             Backups contain all workspaces. Restore on this computer under the
-            same Windows account.
+            same user account and secure storage profile.
           </p>
           <div className="bar">
             <button

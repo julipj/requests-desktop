@@ -8,7 +8,19 @@ const {
 } = require("electron");
 const { DatabaseSync } = require("node:sqlite");
 const path = require("node:path");
+function windowIcon() {
+  const file = path.join(__dirname, "requests.ico");
+  if (process.platform !== "linux") return file;
+  // The ICO contains a PNG. Read its directory entry instead of assuming a fixed offset.
+  const ico = require("node:fs").readFileSync(file);
+  const start = ico.readUInt32LE(18);
+  return require("electron").nativeImage.createFromBuffer(
+    ico.subarray(start, start + ico.readUInt32LE(14)),
+  );
+}
 app.setName("Requests");
+if (process.platform === "linux" && process.env.WSL_DISTRO_NAME)
+  app.commandLine.appendSwitch("password-store", "gnome-libsecret");
 app.on("second-instance", () => {
   if (win) {
     if (win.isMinimized()) win.restore();
@@ -221,7 +233,7 @@ else
           (process.platform === "linux" &&
             safeStorage.getSelectedStorageBackend() === "basic_text")
         )
-          throw Error("Windows secure storage is unavailable");
+          throw Error("Secure storage is unavailable");
         await safeStorage.encryptStringAsync("Requests startup check");
         if (process.platform !== "win32") {
           ready = true;
@@ -413,7 +425,7 @@ else
           );
       win = new BrowserWindow({
         width: 1460,
-        icon: path.join(__dirname, "requests.ico"),
+        icon: windowIcon(),
         height: 940,
         ...(monitor
           ? {
@@ -488,9 +500,13 @@ else
       await win.loadFile(path.join(__dirname, "dist/index.html"));
     })
     .catch((err) => {
-      const reason = /ENOSPC|disk is full/i.test(err.message)
-        ? "Free some disk space before reopening Requests."
-        : "Check the profile folder permissions, available space and database integrity.";
+      const reason =
+        process.platform === "linux" &&
+        /secure storage|keyring|secret service/i.test(err.message)
+          ? "Unlock the Linux keyring and restart Requests. Run ./requests --check to verify desktop dependencies."
+          : /ENOSPC|disk is full/i.test(err.message)
+            ? "Free some disk space before reopening Requests."
+            : "Check the profile folder permissions, available space and database integrity.";
       require("electron").dialog.showErrorBox(
         "Requests could not start",
         reason +

@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 async function desktop(run, args = []) {
   fs.mkdirSync(".smoke", { recursive: true });
   const app = await _electron.launch({
+    chromiumSandbox: process.platform === "linux",
     ...(process.env.RELAY_BINARY
       ? {
           executablePath: require("node:path").resolve(

@@ -52,6 +52,7 @@ async function test() {
   const exceptions = [];
   async function start() {
     app = await _electron.launch({
+      chromiumSandbox: process.platform === "linux",
       ...(process.env.PACKAGED
         ? {
             executablePath: require("node:path").resolve(

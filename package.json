@@ -4,7 +4,7 @@
   "description": "Requests local HTTP client",
   "main": "main.cjs",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test \"tests/unit/*.test.*\"",
     "build": "vite build --base=./",
     "start": "npm run build && electron .",
     "smoke": "node tests/checks/smoke.cjs",
@@ -16,6 +16,7 @@
     "check:git": "node git-check.cjs",
     "check:ui": "npm run build && node tests/checks/polish-check.cjs",
     "prepare:windows": "node scripts/prepare-windows.cjs",
+    "prepare:wsl": "node build-guard.cjs && npm run build && electron-builder --linux dir --x64 --publish never --config.directories.output=release/wsl && node scripts/prepare-wsl.cjs",
     "bundle:source": "node scripts/source.cjs",
     "bundle:windows": "node scripts/prepare-windows.cjs --existing"
   },
@@ -115,6 +116,10 @@
       "target": "nsis",
       "signExecutable": false,
       "icon": "requests.ico"
+    },
+    "linux": {
+      "executableName": "requests-desktop",
+      "category": "Development"
     },
     "nsis": {
       "oneClick": false,

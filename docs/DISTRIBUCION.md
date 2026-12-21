@@ -1,4 +1,8 @@
-# Requests para Windows x64
+# Distribución de Requests
+
+Para Linux x64 en Ubuntu con WSLg, sigue la [guía de compilación y verificación](WSL.md#compilación-y-pruebas). Publica el archivo `.tar.gz` y su `.sha256` desde `release/wsl`. El paquete de WSL tiene su propia etiqueta para identificar el código probado sin modificar la entrega anterior de Windows.
+
+## Windows x64
 
 ## Preparación
 
